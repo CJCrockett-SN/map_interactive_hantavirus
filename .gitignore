@@ -1,0 +1,18 @@
+# macOS clutter
+.DS_Store
+
+# RStudio cache + per-user settings
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# R session history / temp
+*.Rcheck/
+.Renviron
+
+# OS / editor scratch
+*~
+*.swp
+*.bak
+Thumbs.db

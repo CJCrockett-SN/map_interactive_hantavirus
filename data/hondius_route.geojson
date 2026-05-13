@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "name": "hondius_route",
+  "description": "MV Hondius Atlantic Odyssey voyage, April 1 - May 17, 2026. Reconstructed from the published Oceanwide itinerary, the USA Today narrative, and the Wikipedia article on the hantavirus outbreak. Route is drawn as a smooth great-circle-ish polyline connecting confirmed ports of call. This is NOT raw AIS data — it's a faithful itinerary track suitable for an editorial map. Replace with real AIS if higher fidelity is needed.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "vessel": "MV Hondius",
+        "voyage": "Atlantic Odyssey, April 1 - May 17, 2026",
+        "source": "Reconstructed from Oceanwide itinerary + Wikipedia + USA Today"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-68.30, -54.81],
+          [-60.00, -55.50],
+          [-50.00, -56.00],
+          [-42.00, -55.50],
+          [-36.50, -54.50],
+          [-12.30, -37.10],
+          [-5.70, -15.93],
+          [-14.42, -7.95],
+          [-23.51, 14.92],
+          [-13.00, 24.00],
+          [-9.50, 27.00],
+          [-16.55, 28.27],
+          [-10.00, 36.00],
+          [-2.00, 45.00],
+          [4.48, 51.92]
+        ]
+      }
+    }
+  ]
+}

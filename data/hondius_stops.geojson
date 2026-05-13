@@ -1,0 +1,103 @@
+{
+  "type": "FeatureCollection",
+  "name": "hondius_stops",
+  "description": "Dated waypoints for the MV Hondius Atlantic Odyssey voyage. Coordinates are the canonical port locations; dates from Wikipedia + USA Today.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "April 1 — Departure",
+        "note": "Ushuaia, Argentina. 175 passengers and crew aboard."
+      },
+      "geometry": { "type": "Point", "coordinates": [-68.30, -54.81] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "April 4-7 — South Georgia",
+        "note": "Stop on the Atlantic Odyssey itinerary. Hantavirus likely acquired here."
+      },
+      "geometry": { "type": "Point", "coordinates": [-36.50, -54.50] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "April 6 — First symptoms",
+        "note": "First passenger began showing symptoms at sea."
+      },
+      "geometry": { "type": "Point", "coordinates": [-30.00, -47.00] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "April 11 — First death",
+        "note": "70-year-old Dutch passenger died at sea."
+      },
+      "geometry": { "type": "Point", "coordinates": [-18.00, -42.00] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "April 13-15 — Tristan da Cunha",
+        "note": "Port call on the remote British Overseas Territory."
+      },
+      "geometry": { "type": "Point", "coordinates": [-12.30, -37.10] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "April 24 — Saint Helena",
+        "note": "30 passengers disembarked, including the deceased passenger's body and his widow."
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.70, -15.93] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "April 27 — Ascension Island",
+        "note": "Ship departed Ascension."
+      },
+      "geometry": { "type": "Point", "coordinates": [-14.42, -7.95] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "May 2 — Third death",
+        "note": "Third passenger died on board, at sea between Ascension and Cape Verde."
+      },
+      "geometry": { "type": "Point", "coordinates": [-20.00, 5.00] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "May 3 — Praia, Cape Verde",
+        "note": "Ship arrived in Praia, capital of Cape Verde."
+      },
+      "geometry": { "type": "Point", "coordinates": [-23.51, 14.92] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "May 6 — Departed Cape Verde",
+        "note": "Ship departed Cape Verde with 147 people aboard, heading toward Canary Islands."
+      },
+      "geometry": { "type": "Point", "coordinates": [-23.51, 14.92] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "May 10 — Tenerife",
+        "note": "Arrived Port of Granadilla, Tenerife (Canary Islands). Disembarkation and evacuation began."
+      },
+      "geometry": { "type": "Point", "coordinates": [-16.55, 28.27] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "date_label": "May 17 — Rotterdam (expected)",
+        "note": "Ship scheduled to arrive Rotterdam for disinfection."
+      },
+      "geometry": { "type": "Point", "coordinates": [4.48, 51.92] }
+    }
+  ]
+}

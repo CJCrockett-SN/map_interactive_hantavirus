@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "name": "hondius_route_DEMO",
+  "description": "DEMO/PLACEHOLDER route — a hand-sketched Ushuaia -> Antarctic Peninsula -> Ushuaia loop. Coordinates are approximate and not based on AIS data. Replace this file with a real AIS track when available.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "vessel": "MV Hondius (DEMO)",
+        "voyage": "April 2026 Antarctic Peninsula (DEMO)",
+        "source": "Hand-sketched placeholder — not real AIS"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-68.30, -54.81],
+          [-66.50, -57.00],
+          [-64.50, -59.50],
+          [-62.50, -61.50],
+          [-60.50, -62.80],
+          [-59.90, -62.60],
+          [-60.80, -63.50],
+          [-62.00, -64.20],
+          [-62.60, -64.70],
+          [-62.50, -64.80],
+          [-62.90, -64.90],
+          [-63.30, -64.70],
+          [-62.50, -64.10],
+          [-61.50, -63.30],
+          [-60.20, -62.20],
+          [-62.00, -60.50],
+          [-64.00, -58.80],
+          [-66.30, -56.80],
+          [-68.30, -54.81]
+        ]
+      }
+    }
+  ]
+}

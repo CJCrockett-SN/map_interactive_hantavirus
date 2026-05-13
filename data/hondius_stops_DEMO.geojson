@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "name": "hondius_stops_DEMO",
+  "description": "DEMO/PLACEHOLDER waypoints. Dates and locations are illustrative, not the real itinerary.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "date_label": "April 6 — Departure", "note": "Ushuaia, Argentina (DEMO)" },
+      "geometry": { "type": "Point", "coordinates": [-68.30, -54.81] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "date_label": "April 8 — Drake Passage", "note": "Southbound crossing (DEMO)" },
+      "geometry": { "type": "Point", "coordinates": [-64.50, -59.50] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "date_label": "April 10 — Half Moon Island", "note": "South Shetlands (DEMO)" },
+      "geometry": { "type": "Point", "coordinates": [-59.90, -62.60] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "date_label": "April 12 — Cuverville Island", "note": "Antarctic Peninsula (DEMO)" },
+      "geometry": { "type": "Point", "coordinates": [-62.60, -64.70] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "date_label": "April 14 — Paradise Bay", "note": "Antarctic Peninsula (DEMO)" },
+      "geometry": { "type": "Point", "coordinates": [-62.90, -64.90] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "date_label": "April 16 — Drake Passage", "note": "Northbound crossing (DEMO)" },
+      "geometry": { "type": "Point", "coordinates": [-64.00, -58.80] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "date_label": "April 18 — Return", "note": "Ushuaia, Argentina (DEMO)" },
+      "geometry": { "type": "Point", "coordinates": [-68.30, -54.81] }
+    }
+  ]
+}
