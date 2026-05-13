@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "name": "hondius_route",
-  "description": "MV Hondius Atlantic Odyssey voyage — the 8 named ports of call in chronological order, plus two intermediate navigational waypoints between Tenerife and Rotterdam (off Cape Finisterre and south of Cornwall) added to route the line around the Iberian peninsula and into the English Channel instead of cutting across Spain. The build script (R/build_map.R) reads these and applies great-circle interpolation between consecutive points to draw the route on the map. Replace with a real AIS track if higher fidelity is ever needed.",
+  "description": "MV Hondius Atlantic Odyssey voyage — the 8 named ports of call in chronological order, plus a chain of intermediate navigational waypoints between Tenerife and Rotterdam (off Cape Finisterre, off Ushant in western Brittany, mid-Channel south of Isle of Wight, Dover Strait, and the southern North Sea approach to Rotterdam) so the rendered great-circle path stays in water through the English Channel instead of cutting across England. The build script (R/build_map.R) reads these and applies great-circle interpolation between consecutive points to draw the route. Replace with a real AIS track if higher fidelity is ever needed.",
   "features": [
     {
       "type": "Feature",
@@ -21,7 +21,11 @@
           [-23.51, 14.92],
           [-16.55, 28.27],
           [-11.00, 43.00],
-          [-5.00, 50.00],
+          [-5.50, 48.40],
+          [-2.50, 50.10],
+          [0.50, 50.70],
+          [1.90, 51.05],
+          [4.00, 52.00],
           [4.48, 51.92]
         ]
       }
