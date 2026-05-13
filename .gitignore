@@ -11,6 +11,12 @@
 *.Rcheck/
 .Renviron
 
+# RStudio project file
+*.Rproj
+
+# Project handoff doc
+andes-hantavirus-map-handoff.md
+
 # OS / editor scratch
 *~
 *.swp
