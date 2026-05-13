@@ -15,7 +15,7 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 4-7 — South Georgia",
-        "note": "Stop on the Atlantic Odyssey itinerary. First passenger began showing hantavirus symptoms here on April 6. The virus was likely acquired from rodents at the island's abandoned whaling stations."
+        "note": "Stop on the Atlantic Odyssey itinerary. The first patient — a 70-year-old Dutch man — began showing symptoms on April 6 while the ship was here. Investigators believe he most likely acquired the Andes virus before boarding, during a months-long bird-watching trip through Argentina, Chile and Uruguay."
       },
       "geometry": { "type": "Point", "coordinates": [-36.50, -54.50] }
     },
@@ -31,7 +31,7 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 13-15 — Tristan da Cunha",
-        "note": "Port call on the remote British Overseas Territory."
+        "note": "Stop on the remote British Overseas Territory. One British passenger left the ship here."
       },
       "geometry": { "type": "Point", "coordinates": [-12.30, -37.10] }
     },
@@ -39,7 +39,7 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 24 — Saint Helena",
-        "note": "30 passengers disembarked, including the first victim's body and his 69-year-old widow. She was evacuated by air to Johannesburg, where she died of Andes virus in hospital on April 26 — the second confirmed death of the outbreak."
+        "note": "30 passengers disembarked, including the first victim's body and his 69-year-old widow. She flew on to Johannesburg, where she boarded a flight to Amsterdam but was removed from the plane because she was visibly ill and died in a South African hospital that same day, April 25 — the second confirmed Andes virus death of the outbreak."
       },
       "geometry": { "type": "Point", "coordinates": [-5.70, -15.93] }
     },
@@ -47,7 +47,7 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 27 — Ascension Island",
-        "note": "Ship departed Ascension."
+        "note": "A sick British passenger was removed from the ship and flown to a hospital in Johannesburg. He was later confirmed to have the Andes virus. The ship departed April 27."
       },
       "geometry": { "type": "Point", "coordinates": [-14.42, -7.95] }
     },
@@ -55,7 +55,7 @@
       "type": "Feature",
       "properties": {
         "date_label": "May 2 — Third death",
-        "note": "Third passenger died on board, at sea between Ascension and Cape Verde."
+        "note": "A German woman died on board, at sea between Ascension and Cape Verde. Unlike the first victim, whose body was offloaded at Saint Helena, her body remained aboard the ship."
       },
       "geometry": { "type": "Point", "coordinates": [-22.00, 11.00] }
     },
@@ -86,7 +86,7 @@
     {
       "type": "Feature",
       "properties": {
-        "date_label": "May 17 — Rotterdam (expected)",
+        "date_label": "May 17 or 18 — Rotterdam (expected)",
         "note": "Ship scheduled to arrive Rotterdam for disinfection."
       },
       "geometry": { "type": "Point", "coordinates": [4.48, 51.92] }
