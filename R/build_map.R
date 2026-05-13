@@ -11,10 +11,11 @@
 
 # --- Packages -----------------------------------------------------------------
 # If you haven't installed these yet, run once at the R console:
-#   install.packages(c("leaflet", "sf", "htmlwidgets"))
+#   install.packages(c("leaflet", "sf", "htmlwidgets", "geosphere"))
 library(leaflet)
 library(sf)
 library(htmlwidgets)
+library(geosphere)  # great-circle interpolation between port coordinates
 
 # --- Load data ----------------------------------------------------------------
 # Route + stops for the real Atlantic Odyssey voyage (Ushuaia -> South Georgia
@@ -22,8 +23,33 @@ library(htmlwidgets)
 # Rotterdam). Reconstructed from Oceanwide itinerary + Wikipedia + the USA Today
 # story. To experiment with the original Antarctic Peninsula demo, swap the
 # filenames here back to *_DEMO.geojson.
-route <- st_read("data/hondius_route.geojson", quiet = TRUE)
+ports <- st_read("data/hondius_route.geojson", quiet = TRUE)
 stops <- st_read("data/hondius_stops.geojson", quiet = TRUE)
+
+# --- Great-circle interpolation -----------------------------------------------
+# The route file contains only the 8 named ports. Straight lines between them
+# look wrong on a map of the whole Atlantic (they cut across hemispheres at
+# unrealistic angles). geosphere::gcIntermediate() returns the great-circle
+# path between two points — the shortest path on a sphere, and a much better
+# approximation of how ships actually navigate over open ocean. We compute the
+# great-circle arc for each consecutive port pair, then stitch them into one
+# LineString for leaflet to draw.
+port_coords <- st_coordinates(ports)[, 1:2]
+gc_legs <- lapply(
+  seq_len(nrow(port_coords) - 1),
+  function(i) {
+    gcIntermediate(
+      port_coords[i, ],
+      port_coords[i + 1, ],
+      n = 100,             # 100 intermediate points per leg = smooth curve
+      addStartEnd = TRUE   # keep the actual port coordinates as endpoints
+    )
+  }
+)
+route <- st_sfc(
+  st_linestring(do.call(rbind, gc_legs)),
+  crs = 4326
+)
 
 # --- Build the map ------------------------------------------------------------
 accent <- "#c0392b"  # single accent color for the route + markers

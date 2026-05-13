@@ -20,10 +20,10 @@ The DEMO data files are hand-sketched placeholders so the pipeline runs end-to-e
 
 ## One-time setup
 
-Open R/RStudio and install the three packages the script needs:
+Open R/RStudio and install the four packages the script needs:
 
 ```r
-install.packages(c("leaflet", "sf", "htmlwidgets"))
+install.packages(c("leaflet", "sf", "htmlwidgets", "geosphere"))
 ```
 
 `sf` can be slow to install on macOS because it pulls in GDAL/GEOS/PROJ. If you hit problems, the easiest fix is to install the system libraries first via Homebrew (`brew install gdal`), then retry.

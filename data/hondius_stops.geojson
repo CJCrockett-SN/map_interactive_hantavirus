@@ -15,25 +15,17 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 4-7 — South Georgia",
-        "note": "Stop on the Atlantic Odyssey itinerary. Hantavirus likely acquired here."
+        "note": "Stop on the Atlantic Odyssey itinerary. First passenger began showing hantavirus symptoms here on April 6. The virus was likely acquired from rodents at the island's abandoned whaling stations."
       },
       "geometry": { "type": "Point", "coordinates": [-36.50, -54.50] }
     },
     {
       "type": "Feature",
       "properties": {
-        "date_label": "April 6 — First symptoms",
-        "note": "First passenger began showing symptoms at sea."
-      },
-      "geometry": { "type": "Point", "coordinates": [-30.00, -47.00] }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "date_label": "April 11 — First death",
-        "note": "70-year-old Dutch passenger died at sea."
+        "note": "70-year-old Dutch passenger died at sea between South Georgia and Tristan da Cunha."
       },
-      "geometry": { "type": "Point", "coordinates": [-18.00, -42.00] }
+      "geometry": { "type": "Point", "coordinates": [-20.00, -44.00] }
     },
     {
       "type": "Feature",
@@ -65,7 +57,7 @@
         "date_label": "May 2 — Third death",
         "note": "Third passenger died on board, at sea between Ascension and Cape Verde."
       },
-      "geometry": { "type": "Point", "coordinates": [-20.00, 5.00] }
+      "geometry": { "type": "Point", "coordinates": [-22.00, 11.00] }
     },
     {
       "type": "Feature",

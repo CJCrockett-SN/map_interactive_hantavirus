@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "name": "hondius_route",
-  "description": "MV Hondius Atlantic Odyssey voyage, April 1 - May 17, 2026. Reconstructed from the published Oceanwide itinerary, the USA Today narrative, and the Wikipedia article on the hantavirus outbreak. Route is drawn as a smooth great-circle-ish polyline connecting confirmed ports of call. This is NOT raw AIS data — it's a faithful itinerary track suitable for an editorial map. Replace with real AIS if higher fidelity is needed.",
+  "description": "MV Hondius Atlantic Odyssey voyage — the 8 named ports of call in chronological order, plus two intermediate navigational waypoints between Tenerife and Rotterdam (off Cape Finisterre and south of Cornwall) added to route the line around the Iberian peninsula and into the English Channel instead of cutting across Spain. The build script (R/build_map.R) reads these and applies great-circle interpolation between consecutive points to draw the route on the map. Replace with a real AIS track if higher fidelity is ever needed.",
   "features": [
     {
       "type": "Feature",
@@ -14,19 +14,14 @@
         "type": "LineString",
         "coordinates": [
           [-68.30, -54.81],
-          [-60.00, -55.50],
-          [-50.00, -56.00],
-          [-42.00, -55.50],
           [-36.50, -54.50],
           [-12.30, -37.10],
           [-5.70, -15.93],
           [-14.42, -7.95],
           [-23.51, 14.92],
-          [-13.00, 24.00],
-          [-9.50, 27.00],
           [-16.55, 28.27],
-          [-10.00, 36.00],
-          [-2.00, 45.00],
+          [-11.00, 43.00],
+          [-5.00, 50.00],
           [4.48, 51.92]
         ]
       }
