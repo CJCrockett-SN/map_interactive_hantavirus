@@ -263,6 +263,103 @@ on_each_feature_js <- htmlwidgets::JS(
   "}"
 )
 
+# onchange fires every time the slider's time changes (drag, prev, next, or
+# any setTime). When the new time exactly matches a stop's start_date, open
+# that stop's popup and fly the map to it. Other layers and non-stop times
+# are silently ignored, so onward-travel arcs/markers stay click-to-open.
+on_change_js <- htmlwidgets::JS(
+  "function(e) {",
+  "  var timeline = e.target;",
+  "  var map = timeline._map;",
+  "  var current = timeline.time;",
+  "  if (!map) return;",
+  "  var matched = null;",
+  "  timeline.eachLayer(function(layer) {",
+  "    var p = layer.feature && layer.feature.properties;",
+  "    if (p && p.kind === 'stop') {",
+  "      if (new Date(p.start).getTime() === current) matched = layer;",
+  "    }",
+  "  });",
+  "  if (matched) {",
+  "    if (matched.getLatLng) {",
+  "      map.flyTo(matched.getLatLng(), 4, {duration: 1.2});",
+  "    }",
+  "    matched.openPopup();",
+  "  }",
+  "}"
+)
+
+# After the widget renders, monkey-patch the slider control's nearest-event
+# lookup so prev/next only steps between the 11 stop dates instead of all 40+
+# feature start/end times. Also fires the first stop's popup so the map
+# starts on a narrative beat instead of a blank Ushuaia view.
+slideshow_setup_js <- htmlwidgets::JS(
+  "function(el, x) {",
+  "  var map = this;",
+  "  var attempts = 0;",
+  "  function setup() {",
+  "    attempts++;",
+  "    var grp = map && map.layerManager &&",
+  "              map.layerManager._byCategory &&",
+  "              map.layerManager._byCategory.timeline;",
+  "    if (!grp) {",
+  "      if (attempts > 50) return;",
+  "      setTimeout(setup, 100); return;",
+  "    }",
+  "    var members = grp.getLayers();",
+  "    var control = null, timeline = null;",
+  "    members.forEach(function(layer) {",
+  "      if (layer && typeof layer.next === 'function') control = layer;",
+  "      else if (layer && typeof layer.eachLayer === 'function') timeline = layer;",
+  "    });",
+  "    if (!control) control = members[0];",
+  "    if (!timeline) timeline = members[1];",
+  "    // Walk the timeline's internal interval tree to find ALL stop features,",
+  "    // not just the ones currently active. timeline.eachLayer only iterates",
+  "    // visible layers; at init only stop 1 is active so the override would",
+  "    // get a 1-element array and prev/next would be stuck on April 1.",
+  "    var stopTimes = [];",
+  "    function walkRanges(node) {",
+  "      if (!node) return;",
+  "      var feat = node.data;",
+  "      if (feat && feat.properties && feat.properties.kind === 'stop') {",
+  "        stopTimes.push(new Date(feat.properties.start).getTime());",
+  "      }",
+  "      walkRanges(node.left);",
+  "      walkRanges(node.right);",
+  "    }",
+  "    if (timeline.ranges && timeline.ranges._root) {",
+  "      walkRanges(timeline.ranges._root);",
+  "    }",
+  "    stopTimes.sort(function(a, b) { return a - b; });",
+  "    // The first stop's LAYER is needed to call openPopup() on it. Only stop",
+  "    // 1 is visible at init, so eachLayer finds it.",
+  "    var firstStop = null;",
+  "    timeline.eachLayer(function(layer) {",
+  "      var p = layer.feature && layer.feature.properties;",
+  "      if (p && p.kind === 'stop' && p.seq === 1) firstStop = layer;",
+  "    });",
+  "    control._nearestEventTime = function(currentTime, direction) {",
+  "      var dir = direction || 0;",
+  "      for (var i = 0; i < stopTimes.length; i++) {",
+  "        if (dir < 0 && stopTimes[i] >= currentTime) {",
+  "          return stopTimes[Math.max(0, i - 1)];",
+  "        }",
+  "        if (dir >= 0 && stopTimes[i] > currentTime) {",
+  "          return stopTimes[i];",
+  "        }",
+  "      }",
+  "      return stopTimes[stopTimes.length - 1];",
+  "    };",
+  "    if (firstStop) {",
+  "      if (firstStop.getLatLng) map.setView(firstStop.getLatLng(), 4);",
+  "      firstStop.openPopup();",
+  "    }",
+  "  }",
+  "  setTimeout(setup, 200);",
+  "}"
+)
+
 # --- Static "full map" overlay -----------------------------------------------
 # Reader fallback for those who don't want to press play. Built from the same
 # geometry so it always matches what the timeline finishes on.
@@ -301,7 +398,8 @@ m <- leaflet() |>
         "}"
       )
     ),
-    group = "Timeline animation"
+    group = "Timeline animation",
+    onchange = on_change_js
   ) |>
   # Static full-map overlay (hidden by default; baseGroup toggle reveals) ---
   addPolylines(
@@ -382,6 +480,16 @@ m <- htmlwidgets::prependContent(
       "  color: #2c3e50; font-size: 18px;",
       "  text-align: center; line-height: 20px;",
       "}",
+      "/* Slideshow controls: hide play/pause; widen prev/next as the",
+      "   primary step-through navigation. */",
+      ".leaflet-timeline-control .button-container button.play,",
+      ".leaflet-timeline-control .button-container button.pause {",
+      "  display: none !important;",
+      "}",
+      ".leaflet-timeline-control .button-container button.prev,",
+      ".leaflet-timeline-control .button-container button.next {",
+      "  width: 30%;",
+      "}",
       "@media (max-width: 768px) {",
       "  .leaflet-popup-content { max-width: 60vw !important; }",
       "}",
@@ -400,6 +508,12 @@ m <- htmlwidgets::prependContent(
     )
   ))
 )
+
+# --- Slideshow setup after render --------------------------------------------
+# onRender runs after the widget initializes. We use it to (1) override the
+# slider control's nearest-event lookup so prev/next only steps between stops,
+# and (2) open the first stop's popup so the map starts on a narrative beat.
+m <- htmlwidgets::onRender(m, slideshow_setup_js)
 
 # --- Export ------------------------------------------------------------------
 # selfcontained = TRUE bundles all JS/CSS (including leaftime + Leaflet.timeline)
