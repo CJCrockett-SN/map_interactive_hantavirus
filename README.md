@@ -41,9 +41,9 @@ remotes::install_version("leaftime", version = "0.2.0")
 2. Open `R/build_map.R` and run the whole script (Cmd-A then Cmd-Enter, or just `source("R/build_map.R")` at the console).
 3. The script writes `output/hondius_map.html`. Open that file in a browser to preview.
 
-You should see a muted basemap with the real Atlantic Odyssey voyage (Ushuaia → South Georgia → Tristan da Cunha → Saint Helena → Ascension → Cape Verde → Tenerife → Rotterdam). A date slider at the bottom of the map animates the voyage chronologically when you click play — the route draws leg by leg, dated stops appear on their dates, and onward-travel arcs to disembarkation destinations fade in. A "Static full map" toggle in the top-right corner switches to the all-at-once view for readers who'd rather skip the animation.
+You should see a muted basemap with the real Atlantic Odyssey voyage (Ushuaia → South Georgia → Tristan da Cunha → Saint Helena → Ascension → Cape Verde → Tenerife → Rotterdam). The map opens on April 1 in Ushuaia with the departure popup already showing. Click the Next button under the map to step through the voyage one event at a time — the route draws leg by leg, the relevant popup opens at each stop, and the map flies to the location. Prev steps backward. The slider can also be dragged for free scrubbing. A "Static full map" toggle in the top-right corner switches to the all-at-once view for readers who'd rather skip the slideshow.
 
-Click any colored circle marker to see its date, a short note, and a citation link to the underlying WHO or Oceanwide source.
+Click any colored circle marker or plane icon to see its date, a short note, and a citation link to the underlying WHO or Oceanwide source.
 
 ## Swapping the demo data for a real route
 
@@ -80,5 +80,5 @@ Inside `build_map.R`:
 - **Color** — change the `accent` variable at the top to match a SN brand color. The Okabe-Ito stop-marker palette is defined inside `point_to_layer_js` (the colors mapped to `departure`, `port_call`, `death`, `disembarkation`, `arrival`).
 - **Initial view** — `fitBounds(lng1 = -130, lat1 = -60, lng2 = 120, lat2 = 55)` controls the framing. The bounds extend to the western Pacific to accommodate the Australia/Canada repatriation destinations in the static view.
 - **Line weight** — `weight = 3` in `addPolylines()` is the line thickness in pixels.
-- **Animation speed** — `duration = 14000` in `sliderOpts` is the slider's play-through time in milliseconds. Lower it (e.g. `8000`) for a faster animation; raise it for slower.
+- **Map pan speed** — `{duration: 1.2}` in the `on_change_js` callback is the `flyTo` duration in seconds when stepping between stops. Lower it (e.g. `0.6`) for snappier transitions; raise it for a gentler glide.
 - **Mobile CSS** — the `htmltools::tags$style(...)` block near the bottom of the script sets breakpoints at 480px and 768px. Adjust there for different phone/tablet behaviors.
