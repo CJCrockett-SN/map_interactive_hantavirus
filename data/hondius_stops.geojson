@@ -83,21 +83,10 @@
     {
       "type": "Feature",
       "properties": {
-        "date_label": "May 3 — Praia, Cape Verde",
+        "date_label": "May 3-6 — Praia, Cape Verde",
         "start_date": "2026-05-03",
         "event_type": "port_call",
-        "note": "Ship arrived in Praia, capital of Cape Verde.",
-        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
-      },
-      "geometry": { "type": "Point", "coordinates": [-23.51, 14.92] }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "date_label": "May 6 — Departed Cape Verde",
-        "start_date": "2026-05-06",
-        "event_type": "port_call",
-        "note": "Ship departed Cape Verde with 147 people aboard, heading toward Canary Islands.",
+        "note": "Ship arrived in Praia, the capital of Cape Verde, on May 3 and departed on May 6 with 147 people aboard, heading toward the Canary Islands.",
         "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-23.51, 14.92] }
