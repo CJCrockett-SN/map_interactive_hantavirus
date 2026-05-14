@@ -26,3 +26,8 @@ CLAUDE.md
 *.swp
 *.bak
 Thumbs.db
+
+# htmlwidgets sidecar directory - left over by saveWidget() even when
+# selfcontained = TRUE bundles everything into the .html. Safe to ignore;
+# regenerated on every build.
+output/*_files/

@@ -1,13 +1,16 @@
 {
   "type": "FeatureCollection",
   "name": "hondius_stops",
-  "description": "Dated waypoints for the MV Hondius Atlantic Odyssey voyage. Coordinates are the canonical port locations; dates from Wikipedia + USA Today.",
+  "description": "Dated waypoints for the MV Hondius Atlantic Odyssey voyage. Coordinates are the canonical port locations; dates from Wikipedia + USA Today. Each feature carries start_date (ISO, used by leaftime timeline animation), event_type (drives color-coded marker styling), and source (citation URL surfaced in popup as a chip). Source attribution follows the same vetted-source pattern used in hondius_onward_travel.geojson — WHO DON600 covers events through ~May 7; WHO DON601 covers Tenerife events from May 10-11; Oceanwide press updates carry forward-looking voyage plans and country-specific repatriation detail.",
   "features": [
     {
       "type": "Feature",
       "properties": {
         "date_label": "April 1 — Departure",
-        "note": "Ushuaia, Argentina. 175 passengers and crew aboard."
+        "start_date": "2026-04-01",
+        "event_type": "departure",
+        "note": "Ushuaia, Argentina. 175 passengers and crew aboard.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-68.30, -54.81] }
     },
@@ -15,7 +18,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 4-7 — South Georgia",
-        "note": "Stop on the Atlantic Odyssey itinerary. The first patient — a 70-year-old Dutch man — began showing symptoms on April 6 while the ship was here. Investigators believe he most likely acquired the Andes virus before boarding, during a months-long bird-watching trip through Argentina, Chile and Uruguay."
+        "start_date": "2026-04-04",
+        "event_type": "port_call",
+        "note": "Stop on the Atlantic Odyssey itinerary. The first patient — a 70-year-old Dutch man — began showing symptoms on April 6 while the ship was here. Investigators believe he most likely acquired the Andes virus before boarding, during a months-long bird-watching trip through Argentina, Chile and Uruguay.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-36.50, -54.50] }
     },
@@ -23,7 +29,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 11 — First death",
-        "note": "70-year-old Dutch passenger died at sea between South Georgia and Tristan da Cunha."
+        "start_date": "2026-04-11",
+        "event_type": "death",
+        "note": "70-year-old Dutch passenger died at sea between South Georgia and Tristan da Cunha.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-20.00, -44.00] }
     },
@@ -31,7 +40,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 13-15 — Tristan da Cunha",
-        "note": "Stop on the remote British Overseas Territory. One British passenger left the ship here."
+        "start_date": "2026-04-13",
+        "event_type": "port_call",
+        "note": "Stop on the remote British Overseas Territory. One British passenger left the ship here.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-12.30, -37.10] }
     },
@@ -39,7 +51,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 24 — Saint Helena",
-        "note": "30 passengers disembarked, including the first victim's body and his 69-year-old widow. She flew on to Johannesburg, where she boarded a flight to Amsterdam but was removed from the plane because she was visibly ill and died in a South African hospital that same day, April 25 — the second confirmed Andes virus death of the outbreak."
+        "start_date": "2026-04-24",
+        "event_type": "disembarkation",
+        "note": "30 passengers disembarked, including the first victim's body and his 69-year-old widow. She flew on to Johannesburg, where she boarded a flight to Amsterdam but was removed from the plane because she was visibly ill and died in a South African hospital that same day, April 25 — the second confirmed Andes virus death of the outbreak.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-5.70, -15.93] }
     },
@@ -47,7 +62,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "April 27 — Ascension Island",
-        "note": "A sick British passenger was removed from the ship and flown to a hospital in Johannesburg. He was later confirmed to have the Andes virus. The ship departed April 27."
+        "start_date": "2026-04-27",
+        "event_type": "disembarkation",
+        "note": "A sick British passenger was removed from the ship and flown to a hospital in Johannesburg. He was later confirmed to have the Andes virus. The ship departed April 27.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-14.42, -7.95] }
     },
@@ -55,7 +73,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "May 2 — Third death",
-        "note": "A German woman died on board, at sea between Ascension and Cape Verde. Unlike the first victim, whose body was offloaded at Saint Helena, her body remained aboard the ship."
+        "start_date": "2026-05-02",
+        "event_type": "death",
+        "note": "A German woman died on board, at sea between Ascension and Cape Verde. Unlike the first victim, whose body was offloaded at Saint Helena, her body remained aboard the ship.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-22.00, 11.00] }
     },
@@ -63,7 +84,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "May 3 — Praia, Cape Verde",
-        "note": "Ship arrived in Praia, capital of Cape Verde."
+        "start_date": "2026-05-03",
+        "event_type": "port_call",
+        "note": "Ship arrived in Praia, capital of Cape Verde.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-23.51, 14.92] }
     },
@@ -71,7 +95,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "May 6 — Departed Cape Verde",
-        "note": "Ship departed Cape Verde with 147 people aboard, heading toward Canary Islands."
+        "start_date": "2026-05-06",
+        "event_type": "port_call",
+        "note": "Ship departed Cape Verde with 147 people aboard, heading toward Canary Islands.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600"
       },
       "geometry": { "type": "Point", "coordinates": [-23.51, 14.92] }
     },
@@ -79,7 +106,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "May 10 — Tenerife",
-        "note": "Arrived Port of Granadilla, Tenerife (Canary Islands). Disembarkation and evacuation began."
+        "start_date": "2026-05-10",
+        "event_type": "disembarkation",
+        "note": "Arrived Port of Granadilla, Tenerife (Canary Islands). Disembarkation and evacuation began.",
+        "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON601"
       },
       "geometry": { "type": "Point", "coordinates": [-16.55, 28.27] }
     },
@@ -87,7 +117,10 @@
       "type": "Feature",
       "properties": {
         "date_label": "May 17 or 18 — Rotterdam (expected)",
-        "note": "Ship scheduled to arrive Rotterdam for disinfection."
+        "start_date": "2026-05-17",
+        "event_type": "arrival",
+        "note": "Ship scheduled to arrive Rotterdam for disinfection.",
+        "source": "https://oceanwide-expeditions.com/press/press-update-m-v-hondius-11-may-2026-21-00-hrs-cet"
       },
       "geometry": { "type": "Point", "coordinates": [4.48, 51.92] }
     }

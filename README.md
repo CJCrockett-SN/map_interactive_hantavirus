@@ -20,13 +20,20 @@ The DEMO data files are hand-sketched placeholders so the pipeline runs end-to-e
 
 ## One-time setup
 
-Open R/RStudio and install the four packages the script needs:
+Open R/RStudio and install the packages the script needs:
 
 ```r
-install.packages(c("leaflet", "sf", "htmlwidgets", "geosphere"))
+install.packages(c("leaflet", "sf", "htmlwidgets", "htmltools",
+                   "geosphere", "leaftime", "geojsonio"))
 ```
 
 `sf` can be slow to install on macOS because it pulls in GDAL/GEOS/PROJ. If you hit problems, the easiest fix is to install the system libraries first via Homebrew (`brew install gdal`), then retry.
+
+**`leaftime` is pinned at CRAN 0.2.0.** The package wraps the Leaflet.timeline JS plugin and has not seen new commits since January 2020. It still works on current R, but if a future CRAN update breaks the build, install the pinned version with:
+
+```r
+remotes::install_version("leaftime", version = "0.2.0")
+```
 
 ## Running the script
 
@@ -34,7 +41,9 @@ install.packages(c("leaflet", "sf", "htmlwidgets", "geosphere"))
 2. Open `R/build_map.R` and run the whole script (Cmd-A then Cmd-Enter, or just `source("R/build_map.R")` at the console).
 3. The script writes `output/hondius_map.html`. Open that file in a browser to preview.
 
-You should see a muted basemap with a red route line looping from Ushuaia down through the Drake Passage and around the Antarctic Peninsula, plus seven dated circle markers. Click a marker to see its date and note.
+You should see a muted basemap with the real Atlantic Odyssey voyage (Ushuaia → South Georgia → Tristan da Cunha → Saint Helena → Ascension → Cape Verde → Tenerife → Rotterdam). A date slider at the bottom of the map animates the voyage chronologically when you click play — the route draws leg by leg, dated stops appear on their dates, and onward-travel arcs to disembarkation destinations fade in. A "Static full map" toggle in the top-right corner switches to the all-at-once view for readers who'd rather skip the animation.
+
+Click any colored circle marker to see its date, a short note, and a citation link to the underlying WHO or Oceanwide source.
 
 ## Swapping the demo data for a real route
 
@@ -68,6 +77,8 @@ If SN's WordPress allows direct `.html` uploads to the media library, you can sk
 Inside `build_map.R`:
 
 - **Basemap** — `providers$CartoDB.Positron` is the muted look. Try `providers$Stamen.TonerLite` or plain `addTiles()` (vanilla OSM) for alternatives.
-- **Color** — change the `accent` variable at the top to match a SN brand color.
-- **Initial view** — `setView(lng = -62, lat = -60, zoom = 4)` controls where the map opens. Bump `zoom` higher to zoom in, lower to zoom out.
+- **Color** — change the `accent` variable at the top to match a SN brand color. The Okabe-Ito stop-marker palette is defined inside `point_to_layer_js` (the colors mapped to `departure`, `port_call`, `death`, `disembarkation`, `arrival`).
+- **Initial view** — `fitBounds(lng1 = -130, lat1 = -60, lng2 = 120, lat2 = 55)` controls the framing. The bounds extend to the western Pacific to accommodate the Australia/Canada repatriation destinations in the static view.
 - **Line weight** — `weight = 3` in `addPolylines()` is the line thickness in pixels.
+- **Animation speed** — `duration = 14000` in `sliderOpts` is the slider's play-through time in milliseconds. Lower it (e.g. `8000`) for a faster animation; raise it for slower.
+- **Mobile CSS** — the `htmltools::tags$style(...)` block near the bottom of the script sets breakpoints at 480px and 768px. Adjust there for different phone/tablet behaviors.

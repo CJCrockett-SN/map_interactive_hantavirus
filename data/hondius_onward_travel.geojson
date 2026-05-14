@@ -11,6 +11,7 @@
         "mode": "commercial flight",
         "souls": 1,
         "date": "April 25",
+        "start_date": "2026-04-25",
         "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600",
         "note": "Case 2, an adult female (the 69-year-old Dutch widow of the first victim), went ashore at Saint Helena on 24 April with gastrointestinal symptoms and boarded a flight to Johannesburg the next day. She deteriorated during the flight and died in a South African hospital. Her late husband's body was offloaded at Saint Helena."
       },
@@ -30,6 +31,7 @@
         "mode": "commercial flight",
         "souls": 1,
         "date": "April 27-28",
+        "start_date": "2026-04-27",
         "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600",
         "note": "Case 7, an adult male, disembarked at Saint Helena on 22 April and flew back to Switzerland on 27-28 April, routing through South Africa and Qatar. He was later hospitalised in Zurich after testing positive for Andes virus."
       },
@@ -49,6 +51,7 @@
         "mode": "medevac",
         "souls": 1,
         "date": "April 27",
+        "start_date": "2026-04-27",
         "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600",
         "note": "Case 3, an adult male British passenger, was medically evacuated from Ascension Island on 27 April and remains in an intensive care unit in Johannesburg."
       },
@@ -68,6 +71,7 @@
         "mode": "medevac",
         "souls": 3,
         "date": "May 6-7",
+        "start_date": "2026-05-06",
         "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600",
         "note": "Two medical evacuation flights from Cabo Verde carried two symptomatic confirmed patients and one previously suspected case to the Netherlands on 6 and 7 May. Specific Dutch hospitals are not publicly documented; Amsterdam is shown as a representative point."
       },
@@ -87,6 +91,7 @@
         "mode": "onward transfer",
         "souls": 1,
         "date": "On or after May 7",
+        "start_date": "2026-05-07",
         "source": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON600",
         "note": "The previously suspected case who arrived in the Netherlands was transferred onward to Germany, where both PCR and serology tests came back negative. The specific German city is not publicly documented; Frankfurt is shown as a representative point. The arc is drawn from Cabo Verde for visual consistency with the other at-sea evacuations, but the actual routing was Cabo Verde → Netherlands → Germany."
       },
@@ -106,6 +111,7 @@
         "mode": "evacuation",
         "souls": 20,
         "date": "May 10",
+        "start_date": "2026-05-10",
         "source": "https://oceanwide-expeditions.com/press/press-update-m-v-hondius-11-may-2026-21-00-hrs-cet",
         "note": "20 UK citizens landed in Manchester around 21:00 on 10 May on a coordinated repatriation flight. WHO DON601 (13 May 2026) confirms the broader Canary Islands repatriation but does not list country-by-country destinations; Oceanwide's 11 May press update is the more specific source."
       },
@@ -125,6 +131,7 @@
         "mode": "evacuation",
         "souls": 5,
         "date": "May 10",
+        "start_date": "2026-05-10",
         "source": "https://oceanwide-expeditions.com/press/press-update-m-v-hondius-11-may-2026-21-00-hrs-cet",
         "note": "5 French nationals were evacuated to Paris on a coordinated repatriation flight. WHO DON601 confirms the broader Canary Islands repatriation."
       },
@@ -144,6 +151,7 @@
         "mode": "evacuation",
         "souls": null,
         "date": "May 10-11",
+        "start_date": "2026-05-10",
         "source": "https://oceanwide-expeditions.com/press/press-update-m-v-hondius-11-may-2026-21-00-hrs-cet",
         "note": "Spanish citizens were transferred to the Gómez Ulla Military Hospital in Madrid. WHO DON601 confirms the broader Canary Islands repatriation."
       },
@@ -163,6 +171,7 @@
         "mode": "evacuation",
         "souls": 17,
         "date": "May 11",
+        "start_date": "2026-05-11",
         "source": "https://oceanwide-expeditions.com/press/press-update-m-v-hondius-11-may-2026-21-00-hrs-cet",
         "note": "17 American passengers were repatriated on a U.S. government medical flight to Nebraska. The University of Nebraska Medical Center in Omaha houses the National Quarantine Unit and is shown here as the representative destination. WHO DON601 confirms the broader Canary Islands repatriation."
       },
@@ -182,6 +191,7 @@
         "mode": "evacuation",
         "souls": 4,
         "date": "May 10",
+        "start_date": "2026-05-10",
         "source": "https://oceanwide-expeditions.com/press/press-update-m-v-hondius-11-may-2026-21-00-hrs-cet",
         "note": "4 Canadian nationals were flown to CFB Bagotville, Quebec, on 10 May. WHO DON601 confirms the broader Canary Islands repatriation."
       },
@@ -201,6 +211,7 @@
         "mode": "onward transfer",
         "souls": 4,
         "date": "After May 10",
+        "start_date": "2026-05-11",
         "source": "https://en.wikipedia.org/wiki/MV_Hondius_hantavirus_outbreak",
         "note": "The four Canadian nationals who arrived at CFB Bagotville were transferred onward to Victoria, British Columbia, for continued isolation and monitoring."
       },
@@ -220,6 +231,7 @@
         "mode": "evacuation",
         "souls": 6,
         "date": "May 10-11",
+        "start_date": "2026-05-10",
         "source": "https://en.wikipedia.org/wiki/MV_Hondius_hantavirus_outbreak",
         "note": "Six people — four Australian citizens, one permanent resident of Australia, and one New Zealand citizen — were repatriated to Bullsbrook, Western Australia (near RAAF Base Pearce, north of Perth), where they were quarantined."
       },
