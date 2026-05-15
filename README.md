@@ -1,7 +1,6 @@
 # MV Hondius interactive route map — practice project
 
-A practice rebuild of the cruise-ship route map from the USA Today Andes hantavirus story, using R + leaflet, with output suitable for embedding on the Science News WordPress site. Full background is in `andes-hantavirus-map-handoff.md`. The implementation plan lives at `~/.claude/plans/i-m-interested-in-figuring-stateful-truffle.md`.
-
+A practice rebuild of the cruise-ship route map from the USA Today Andes hantavirus story, using R + leaflet, with output suitable for embedding on the Science News WordPress site. 
 ## What's here
 
 ```
